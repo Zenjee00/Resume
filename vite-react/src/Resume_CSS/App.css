@@ -1,0 +1,221 @@
+/* App.css */
+@font-face {
+  font-family: "Alagard";
+  src: url("../assets/fonts/alagard.ttf") format("truetype"),
+    local("Alagard"),
+    local("alagard");
+  font-display: swap;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+.app-shell {
+  width: 100%;
+  height: 100dvh;
+  color: #000000;
+  font-family: "Alagard", "Courier New", monospace;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+  isolation: isolate;
+
+  image-rendering: pixelated; /* Retains sharp edges for pixel art */
+}
+
+.cloud-layer {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: 200%;
+  background-color: #ffffff;
+  background-image: var(--sky-image);
+  background-position: 0 center;
+  background-repeat: repeat-x;
+  background-size: 50% 100%;
+  opacity: 0.9;
+  animation: cloud-forward 45s linear infinite;
+  will-change: clip-path;
+}
+
+@keyframes cloud-forward {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cloud-layer {
+    animation: none;
+  }
+}
+
+.main-content {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(12px, 2vw, 24px);
+  will-change: clip-path;
+}
+
+.panel-image {
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+  margin: 0 auto;
+  display: block;
+}
+
+.pixel-link {
+  color: #3f7d11;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  transition: color 150ms ease;
+}
+
+.pixel-link:hover {
+  color: #274f0a;
+}
+
+.page-stage {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  width: 100%;
+  padding: 0 clamp(0.5rem, 2vw, 1.5rem);
+}
+
+.page-panel {
+  grid-column: 2;
+}
+
+.page-arrow {
+  grid-row: 1;
+  width: clamp(6.2rem, 13vw, 9.4rem);
+  height: clamp(6.2rem, 13vw, 9.4rem);
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  cursor: pointer;
+  image-rendering: pixelated;
+  transition: transform 120ms steps(2), filter 120ms steps(2);
+}
+
+.page-arrow-placeholder {
+  grid-row: 1;
+  width: clamp(6.2rem, 13vw, 9.4rem);
+  height: clamp(6.2rem, 13vw, 9.4rem);
+}
+
+.page-arrow-previous {
+  grid-column: 1;
+  justify-self: start;
+}
+
+.page-arrow-next {
+  grid-column: 3;
+  justify-self: end;
+}
+
+.page-arrow img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  image-rendering: pixelated;
+  animation: arrow-alive 2.2s steps(4) infinite;
+}
+
+.page-arrow:hover:not(:disabled) {
+  filter: brightness(1.12);
+}
+
+.page-arrow-previous:hover:not(:disabled) {
+  transform: translateX(-8px);
+}
+
+.page-arrow-next:hover:not(:disabled) {
+  transform: translateX(8px);
+}
+
+.page-arrow:active:not(:disabled) {
+  transform: scale(0.94);
+}
+
+.page-arrow:disabled {
+  cursor: wait;
+}
+
+@keyframes arrow-alive {
+  0% {
+    transform: translateY(0) scale(1);
+    filter: brightness(1);
+  }
+  25% {
+    transform: translateY(-2px) scale(1.02);
+    filter: brightness(1.04);
+  }
+  50% {
+    transform: translateY(0) scale(1);
+    filter: brightness(1);
+  }
+  75% {
+    transform: translateY(1px) scale(0.99);
+    filter: brightness(0.98);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    filter: brightness(1);
+  }
+}
+
+
+.particle-overlay {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+}
+
+.page-particle {
+  position: absolute;
+  display: block;
+  transform: translate(-50%, -50%);
+  image-rendering: pixelated;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.12);
+  will-change: transform, opacity;
+}
+
+@media (max-width: 480px) {
+  .page-stage {
+    padding-inline: 0.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-arrow img {
+    animation: none;
+  }
+}

@@ -1,0 +1,67 @@
+/* Home.css */
+.home-title {
+  color: #000000;
+  font-size: clamp(1.1rem, 8vw, 4.5rem); /* mas mababang floor, totoong sumusunod sa vw ngayon */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: nowrap;
+  gap: 0.6em;
+  width: fit-content;
+  max-width: 100%;
+  line-height: 1;
+}
+
+.title-sparkle-icon {
+  width: 4em;
+  height: 4em;
+  flex-shrink: 0;
+  flex-grow: 0;
+
+  border: 3px solid #000000;
+  border-radius: 50%;
+  background-color: #ffffff;
+
+  box-shadow:
+    1px 1px 0px #b2eb4b,
+    2px 2px 0px #a3e635,
+    3px 3px 0px #84cc16;
+    overflow: hidden;
+}
+
+.title-typing-container {
+  display: inline-grid;
+  grid-template-areas: "text-layer";
+  align-items: center;
+  text-align: left;
+}
+
+.title-placeholder {
+  grid-area: text-layer;
+  visibility: hidden;
+  white-space: pre;
+}
+
+.title-text-wrap {
+  grid-area: text-layer;
+  white-space: pre;
+
+  text-shadow:
+    1px 1px 0px #b2eb4b,
+    2px 2px 0px #a3e635,
+    3px 3px 0px #84cc16;
+}
+
+@media (max-width: 480px) {
+  .home-title {
+    flex-direction: column;
+    gap: 0.4em;
+    text-align: center;
+  }
+
+  .title-typing-container {
+    text-align: center;
+  }
+  /* tinanggal na yung .title-sparkle-icon override dito
+     dahil kaya na ng clamp() sa base rule mag-scale down */
+}

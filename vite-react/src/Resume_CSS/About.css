@@ -1,0 +1,13 @@
+.about-title {
+  margin: 0 0 12px;
+  color: #000000;
+  font-size: clamp(1.7rem, 5vw, 2.2rem);
+  text-shadow: none;
+}
+
+.about-text {
+  margin: 8px 0 0;
+  color: #000000;
+  font-size: clamp(1rem, 2.4vw, 1.1rem);
+  line-height: 1.6;
+}
