@@ -52,6 +52,24 @@
     3px 3px 0px #84cc16;
 }
 
+@media (max-width: 640px) {
+  .home-title {
+    flex-direction: column;
+    gap: 0.3em;
+    text-align: center;
+    font-size: clamp(0.9rem, 6vw, 2.5rem);
+  }
+
+  .title-sparkle-icon {
+    width: 2.5em;
+    height: 2.5em;
+  }
+
+  .title-typing-container {
+    text-align: center;
+  }
+}
+
 @media (max-width: 480px) {
   .home-title {
     flex-direction: column;
@@ -62,6 +80,4 @@
   .title-typing-container {
     text-align: center;
   }
-  /* tinanggal na yung .title-sparkle-icon override dito
-     dahil kaya na ng clamp() sa base rule mag-scale down */
 }

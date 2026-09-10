@@ -1,13 +1,132 @@
+.contacts-panel {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  min-height: 100%;
+}
+
 .contacts-title {
-  margin: 0 0 12px;
+  position: absolute;
+  top: 3.8%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: min(41vw, 58vh);
+  height: 15.5vh;
+  min-width: 12rem;
+  min-height: 3.5rem;
+  margin: 0;
+  padding: 0 1.2rem 0.35rem;
   color: #000000;
-  font-size: clamp(1.7rem, 5vw, 2.2rem);
+  font-size: clamp(1.5rem, min(5.8vw, 8vh), 3.5rem);
+  line-height: 1;
+  white-space: nowrap;
   text-shadow: none;
+  background: var(--title-scroll) center / 100% 100% no-repeat;
+  transform: translateX(-50%);
+}
+
+.contacts-grid {
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 71vw;
+  transform: translateX(-50%);
+}
+
+.contact-card {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(14.5vw, 20vh);
+  aspect-ratio: 1;
+  min-width: 4.5rem;
+  padding: clamp(0.8rem, 3.1vw, 2.2rem);
+}
+
+.contact-scroll-image {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  pointer-events: none;
+  image-rendering: pixelated;
 }
 
 .contacts-text {
-  margin: 8px 0 0;
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  margin: 0;
   color: #000000;
-  font-size: clamp(1rem, 2.4vw, 1.1rem);
-  line-height: 1.6;
+  font-size: clamp(0.5rem, min(1.65vw, 2.25vh), 0.9rem);
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 640px) {
+  .contacts-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 1rem 0;
+    overflow-y: auto;
+  }
+
+  .contacts-title {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: min(50vw, 30vh);
+    height: 12vh;
+    min-width: 7rem;
+    min-height: 3rem;
+    margin: 1.5rem auto 2rem;
+    padding: 0 1rem 0.25rem;
+    font-size: clamp(1.1rem, 4.5vw, 2rem);
+    transform: none;
+  }
+
+  .contacts-grid {
+    position: relative;
+    top: auto;
+    left: auto;
+    display: grid;
+    grid-template-columns: 1fr;
+    align-items: stretch;
+    justify-content: center;
+    width: 90vw;
+    max-width: 20rem;
+    gap: 1.5rem;
+    margin: 0 auto 2rem;
+    transform: none;
+  }
+
+  .contact-card {
+    width: 100%;
+    aspect-ratio: 1.5 / 1;
+    min-width: auto;
+    padding: clamp(1rem, 4vw, 1.5rem);
+  }
+
+  .contacts-text {
+    font-size: clamp(0.65rem, 2vw, 0.85rem);
+  }
+}
+
+@media (max-width: 480px) {
+  .contacts-title {
+    min-width: 10rem;
+  }
+
+  .contact-card {
+    min-width: 3.5rem;
+  }
 }
