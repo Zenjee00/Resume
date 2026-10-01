@@ -97,7 +97,7 @@ const App = () => {
       Cloud2,
       Cloud1,
     ],
-    about: [],
+    about: [Cloud1, Cloud4, Cloud2, Cloud3, Cloud1],
     contacts: [Cloud4, Cloud3, Cloud1, Cloud3, Cloud2],
   };
 

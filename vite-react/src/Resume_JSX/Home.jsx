@@ -39,27 +39,31 @@ const Home = () => {
   }, []);
 
   return (
-    <section className="page-panel">
-      <h1 className="home-title">
-        {/* Malaki at naka-center na static icon */}
-        <img 
-          src={sparklee} 
-          alt="Sparkle decoration" 
-          className="title-sparkle-icon" 
-        />
-        
-        {/* Stable typing container na may invisible placeholder */}
-        <span className="title-typing-container">
-         <span className="title-placeholder" aria-hidden="true">
-         {fullText}
-        <span className="typing-cursor" style={{ visibility: 'hidden' }}>|</span>
-        </span>
-          <span className="title-text-wrap">
-            {typedText}
-            <span className="typing-cursor">|</span>
+    <section className="page-panel home-panel">
+      <div className="home-content">
+        <h1 className="home-title">
+          <img
+            src={sparklee}
+            alt="Sparkle decoration"
+            className="title-sparkle-icon"
+          />
+
+          <span className="title-typing-container">
+            <span className="title-placeholder" aria-hidden="true">
+              {fullText}
+              <span className="typing-cursor" style={{ visibility: 'hidden' }}>|</span>
+            </span>
+            <span className="title-text-wrap">
+              {typedText}
+              <span className="typing-cursor">|</span>
+            </span>
           </span>
-        </span>
-      </h1>
+        </h1>
+
+        <p className="home-subtitle">
+          Front-end Developer • UI/UX • Mobile & Web Applications
+        </p>
+      </div>
     </section>
   );
 };

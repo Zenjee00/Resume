@@ -20,7 +20,7 @@ import GoogleCloud from '../assets/G_Cloud.png';
 import Gemini from '../assets/Gemini.png';
 import Git from '../assets/Git.png';
 import Github from '../assets/Github.png';
-import GithubCopilot from '../assets/Github_Copilot.png';
+import GithubCopilot from '../assets/Github_  Copilot.png';
 import Gitlab from '../assets/Gitlab.png';
 import HTML_CSS from '../assets/HTML_CSS.png';
 import Illustrator from '../assets/Illustrator.png';
